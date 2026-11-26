@@ -11,6 +11,10 @@ add_executable(digging_game_sdl
         main.cpp
         ui.cpp
         ui.h
+        game.cpp
+        game.h
+        input.cpp
+        input.h
 
 )
 

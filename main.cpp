@@ -1,6 +1,8 @@
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
 
+#include "game.h"
+#include "input.h"
 #include "ui.h"
 
 int main(int argc, char* argv[]) {
@@ -18,12 +20,16 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
-    UI ui;
+    UI ui(window);
+    Game game;
+    Input input;
 
     bool running = true;
     while (running) {
         // 1. INPUT
 
+        float mouseX;
+        float mouseY;
 
 
         SDL_Event event;
@@ -34,16 +40,32 @@ int main(int argc, char* argv[]) {
             if (event.type == SDL_EVENT_KEY_DOWN && event.key.key == SDLK_ESCAPE) {
                 running = false;
             }
+            if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN) {
+                input.getClickPos();
+            }
         }
 
         // 2. GAME LOGIC
+
+        /*
+         * 1. Send the message
+         * 2. Capture the message
+         * 3. Is message (in this case LEFT_CLICK at correct x and y for button?
+         * 4. Update or ignore
+         */
 
 
         // 3. DRAW
         SDL_SetRenderDrawColor(renderer, 30, 30, 40, 255);   // background
         SDL_RenderClear(renderer);
 
-        ui.draw(renderer,window,Screen::Main_Menu);
+        if (game.getMainMenu()) {
+            ui.draw(renderer,Screen::Main_Menu);
+            if (input.mouse_click) {
+                break;
+            }
+        }
+
 
         SDL_RenderPresent(renderer);
         SDL_Delay(16); // ~60 FPS, 1000ms (1s) / 60 = 16
