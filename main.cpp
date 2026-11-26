@@ -1,6 +1,8 @@
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
 
+#include "ui.h"
+
 int main(int argc, char* argv[]) {
     if (!SDL_Init(SDL_INIT_VIDEO)) {
         SDL_Log("SDL_Init failed: %s", SDL_GetError());
@@ -15,6 +17,8 @@ int main(int argc, char* argv[]) {
         SDL_Quit();
         return 1;
     }
+
+    UI ui;
 
     bool running = true;
     while (running) {
@@ -39,15 +43,10 @@ int main(int argc, char* argv[]) {
         SDL_SetRenderDrawColor(renderer, 30, 30, 40, 255);   // background
         SDL_RenderClear(renderer);
 
-        SDL_SetRenderDrawColor(renderer, 160, 110, 60, 255); // brown "dirt" block
-        SDL_FRect block{350.0f, 250.0f, 100.0f, 100.0f};
-        SDL_RenderFillRect(renderer, &block);
-
-        SDL_SetRenderDrawColor(renderer, 255, 255, 255, 255);
-        SDL_RenderDebugText(renderer, 20.0f, 20.0f, "Hello, SDL3!");
+        ui.draw(renderer,window,Screen::Main_Menu);
 
         SDL_RenderPresent(renderer);
-        SDL_Delay(16); // ~60 FPS, good enough to start
+        SDL_Delay(16); // ~60 FPS, 1000ms (1s) / 60 = 16
     }
 
     SDL_DestroyRenderer(renderer);

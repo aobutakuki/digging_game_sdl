@@ -9,6 +9,8 @@ find_package(SDL3 REQUIRED CONFIG)
 
 add_executable(digging_game_sdl
         main.cpp
+        ui.cpp
+        ui.h
 
 )
 

@@ -44,7 +44,8 @@ We must implement for each
 - User can break the world and mine
 
 4. UI
-- Game must have a start menu
+- Will handle game drawing functions (in progress)
+- Game must have a start menu (in progress)
 - Game must have settings
 - Game must display user stats and block stats
 - Game must show next to break block
