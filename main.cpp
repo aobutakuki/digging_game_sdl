@@ -1,5 +1,6 @@
 #include <SDL3/SDL.h>
 #include <SDL3/SDL_main.h>
+#include <SDL3_ttf/SDL_ttf.h>
 
 #include "game.h"
 #include "input.h"
@@ -16,13 +17,17 @@ int main(int argc, char* argv[]) {
 
     if (!SDL_CreateWindowAndRenderer("Digging Game", 800, 600, 0, &window, &renderer)) {
         SDL_Log("Window/Renderer failed: %s", SDL_GetError());
+        TTF_Quit();
         SDL_Quit();
         return 1;
     }
 
+    TTF_Init();
     UI ui(window);
     Game game;
     Input input;
+
+
 
     bool running = true;
     while (running) {
@@ -35,6 +40,7 @@ int main(int argc, char* argv[]) {
         SDL_Event event;
         while (SDL_PollEvent(&event)) {
             if (event.type == SDL_EVENT_QUIT) {
+
                 running = false;
             }
             if (event.type == SDL_EVENT_KEY_DOWN && event.key.key == SDLK_ESCAPE) {
