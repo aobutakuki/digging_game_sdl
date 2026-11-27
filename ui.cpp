@@ -4,7 +4,7 @@
 
 #include "ui.h"
 
-UI::UI(SDL_Window *window){
+UI::UI(SDL_Window *window, Assets &asset_manager){
 
     int width = 0;
     int height = 0;
@@ -24,7 +24,8 @@ UI::UI(SDL_Window *window){
             button_size,
             button_height,
             ("Start Button"),
-            ("Start Game!")
+            ("Start Game!"),
+            asset_manager
     );
     std::pair<std::string,Menu_Button> button_pair = {start_button.button_name, start_button};
     menu_buttons.insert(button_pair);

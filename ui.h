@@ -10,7 +10,7 @@
 #include <SDL3/SDL_filesystem.h>
 #include <SDL3_ttf/SDL_ttf.h>
 #include <SDL3/SDL_error.h>
-
+#include "Asset.h"
 enum class Screen {
     Main_Menu,
     UI,
@@ -19,7 +19,8 @@ enum class Screen {
 
 struct Menu_Button {
     const char* base_path = SDL_GetBasePath();
-    TTF_Font *font = TTF_OpenFont((base_path + "resources/fonts"), 20.0f);
+
+
     float x;
     float y;
     float w;
@@ -33,7 +34,7 @@ struct Menu_Button {
     SDL_Surface *text_surface;
 
 
-    Menu_Button(float x, float y, float w, float h, std::string button_name, std::string button_text) {
+    Menu_Button(float x, float y, float w, float h, std::string button_name, std::string button_text, Assets &asset_manager) {
         this->x = x;
         this->y = y;
         this->w = w;
@@ -42,13 +43,16 @@ struct Menu_Button {
         this->button_name = button_name;
         this->button_text = button_text;
 
+
+
+
         button_rect = {x, y, w, h};
 
         try {
             SDL_Color WHITE = {255, 255, 255, 255};
 
-            if (font == nullptr){throw "Font is Null PTR";}
-            text_surface = TTF_RenderText_Solid(font, button_text.c_str(), button_text.length(), WHITE);
+
+            text_surface = TTF_RenderText_Solid(asset_manager.GetFont(), button_text.c_str(), button_text.length(), WHITE);
 
             //center inside rect
             /*
@@ -59,7 +63,7 @@ struct Menu_Button {
              */
             int text_w = 0;
             int text_h = 0;
-            TTF_GetStringSize(font,button_text.c_str(),button_text.length(),&text_w,&text_h);
+            TTF_GetStringSize(asset_manager.GetFont(),button_text.c_str(),button_text.length(),&text_w,&text_h);
 
 
             text_rect =
@@ -78,7 +82,7 @@ public:
     void draw(SDL_Renderer *renderer, T object);
 
 
-    UI(SDL_Window *window);
+    UI(SDL_Window *window, Assets &asset_manager);
 
 private:
     std::map<std::string, Menu_Button> menu_buttons;

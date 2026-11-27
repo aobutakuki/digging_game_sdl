@@ -58,3 +58,8 @@ We must implement for each
 6. Input
 - Handle User Input
 - Handle Keyboard and Mouse Input
+
+7. Asset Manager
+- Open and close files
+- Open and close textures
+- Open and cllose any type of external  file
