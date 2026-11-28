@@ -22,12 +22,15 @@ int main(int argc, char* argv[]) {
         return 1;
     }
 
-    TTF_Init();
-    Assets asset_manager;
-    UI ui(window, asset_manager);
-    SDL_Log (SDL_GetBasePath());
-    Game game;
-    Input input;
+
+        TTF_Init();
+        Assets asset_manager;
+        UI ui(window, asset_manager);
+        SDL_Log (SDL_GetBasePath());
+        Game game;
+        Input input;
+
+
 
 
 

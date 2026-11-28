@@ -32,7 +32,7 @@ struct Menu_Button {
     SDL_FRect button_rect = {0, 0, 0, 0};
     SDL_FRect text_rect;
     SDL_Surface *text_surface;
-
+    Assets *asset_manager;
 
     Menu_Button(float x, float y, float w, float h, std::string button_name, std::string button_text, Assets &asset_manager) {
         this->x = x;
@@ -43,7 +43,7 @@ struct Menu_Button {
         this->button_name = button_name;
         this->button_text = button_text;
 
-
+        this->asset_manager = &asset_manager;
 
 
         button_rect = {x, y, w, h};
