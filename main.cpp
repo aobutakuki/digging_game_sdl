@@ -25,7 +25,7 @@ int main(int argc, char* argv[]) {
 
         TTF_Init();
         Assets asset_manager;
-        UI ui(window, asset_manager);
+        UI ui(window, asset_manager, *renderer);
         SDL_Log (SDL_GetBasePath());
         Game game;
         Input input;

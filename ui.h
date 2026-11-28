@@ -32,48 +32,13 @@ struct Menu_Button {
     SDL_FRect button_rect = {0, 0, 0, 0};
     SDL_FRect text_rect;
     SDL_Surface *text_surface;
+    SDL_Texture *text_texture;
     Assets *asset_manager;
 
-    Menu_Button(float x, float y, float w, float h, std::string button_name, std::string button_text, Assets &asset_manager) {
-        this->x = x;
-        this->y = y;
-        this->w = w;
-        this->h = h;
+    Menu_Button(float x, float y, float w, float h,
+        std::string button_name, std::string button_text,
+        Assets &asset_manager, SDL_Renderer &renderer);
 
-        this->button_name = button_name;
-        this->button_text = button_text;
-
-        this->asset_manager = &asset_manager;
-
-
-        button_rect = {x, y, w, h};
-
-        try {
-            SDL_Color WHITE = {255, 255, 255, 255};
-
-
-            text_surface = TTF_RenderText_Solid(asset_manager.GetFont(), button_text.c_str(), button_text.length(), WHITE);
-
-            //center inside rect
-            /*
-             * Math:
-             * inner.x = outer.x + (outer.w − inner.w) / 2
-            * inner.y = outer.y + (outer.h − inner.h) / 2
-             *
-             */
-            int text_w = 0;
-            int text_h = 0;
-            TTF_GetStringSize(asset_manager.GetFont(),button_text.c_str(),button_text.length(),&text_w,&text_h);
-
-
-            text_rect =
-                {(button_rect.x + (button_rect.w - text_w) / 2),
-                (button_rect.y + (button_rect.h - text_h) / 2),
-                (float)text_w,
-                (float)text_h
-            };
-        } catch (const char* SDL_Error()){}
-    }
 };
 
 class UI {
@@ -82,7 +47,7 @@ public:
     void draw(SDL_Renderer *renderer, T object);
 
 
-    UI(SDL_Window *window, Assets &asset_manager);
+    UI(SDL_Window *window, Assets &asset_manager, SDL_Renderer &renderer);
 
 private:
     std::map<std::string, Menu_Button> menu_buttons;
@@ -100,6 +65,14 @@ void UI::draw(SDL_Renderer *renderer, T object) {
 
             //Start Menu
             SDL_RenderFillRect(renderer, &menu_buttons.at("Start Button").button_rect);
+
+            SDL_RenderTexture(renderer,
+            menu_buttons.at("Start Button").text_texture,
+            NULL,
+            &menu_buttons.at("Start Button").text_rect);
+
+
+
         } catch (const char * SDL_GetError()) {
         };
     }
