@@ -39,6 +39,11 @@ struct Menu_Button {
         std::string button_name, std::string button_text,
         Assets &asset_manager, SDL_Renderer &renderer);
 
+    ~Menu_Button() {
+        SDL_DestroyTexture(text_texture);
+        SDL_DestroySurface(text_surface);
+    }
+
 };
 
 class UI {
