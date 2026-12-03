@@ -61,7 +61,9 @@ UI::UI(SDL_Window *window, Assets &asset_manager, SDL_Renderer &renderer){
     float start_y = (height - button_height) / 2;
 
 
-    Menu_Button start_button(
+
+
+    menu_buttons.try_emplace(("Start Button"),  Menu_Button (
             start_x,
             start_y,
             button_size,
@@ -70,9 +72,7 @@ UI::UI(SDL_Window *window, Assets &asset_manager, SDL_Renderer &renderer){
             ("Start Game!"),
             asset_manager,
             renderer
-    );
-    std::pair<std::string,Menu_Button> button_pair = {start_button.button_name, start_button};
-    menu_buttons.insert(button_pair);
+    ));
 
 }
 

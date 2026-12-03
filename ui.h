@@ -14,7 +14,8 @@
 enum class Screen {
     Main_Menu,
     UI,
-    Settings
+    Settings,
+
 };
 
 struct Menu_Button {
@@ -39,10 +40,6 @@ struct Menu_Button {
         std::string button_name, std::string button_text,
         Assets &asset_manager, SDL_Renderer &renderer);
 
-    ~Menu_Button() {
-        SDL_DestroyTexture(text_texture);
-        SDL_DestroySurface(text_surface);
-    }
 
 };
 
@@ -78,8 +75,12 @@ void UI::draw(SDL_Renderer *renderer, T object) {
 
 
 
-        } catch (const char * SDL_GetError()) {
-        };
+        } catch (std::runtime_error(SDL_Error())) {}
+    }
+
+    if (object == Screen::UI) {
+        SDL_SetRenderDrawColor(renderer, 70, 35, 35, 10);
+        SDL_RenderClear(renderer);
     }
 }
 

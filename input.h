@@ -7,12 +7,16 @@
 #include <vector>
 #include <SDL3/SDL_video.h>
 
+struct Mouse_Position {
+    float mouseX;
+    float mouseY;
+};
+
 class Input {
 public:
-    void getClickPos();
+    void updateClickPos();
     void resetInput();
-    float mouseX = 0;
-    float mouseY = 0;
+    Mouse_Position mouse_position;
     bool mouse_click = false;
 
 private:

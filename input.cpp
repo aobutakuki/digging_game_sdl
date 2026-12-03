@@ -6,8 +6,9 @@
 
 #include <SDL3/SDL_mouse.h>
 
-void Input::getClickPos() {
-    SDL_GetMouseState(&mouseX, &mouseY);
+void Input::updateClickPos() {
+
+    SDL_GetMouseState(&mouse_position.mouseX, &mouse_position.mouseY);
     mouse_click = true;
 }
 

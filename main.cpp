@@ -52,7 +52,8 @@ int main(int argc, char* argv[]) {
                 running = false;
             }
             if (event.type == SDL_EVENT_MOUSE_BUTTON_DOWN) {
-                input.getClickPos();
+                input.updateClickPos();
+                input.mouse_click = true;
             }
         }
 
@@ -73,12 +74,16 @@ int main(int argc, char* argv[]) {
         if (game.getMainMenu()) {
             ui.draw(renderer,Screen::Main_Menu);
             if (input.mouse_click) {
-                break;
+                game.clearMainMenu();
             }
+        }
+        else {
+            ui.draw(renderer,Screen::UI);
         }
 
 
         SDL_RenderPresent(renderer);
+        input.resetInput();
         SDL_Delay(16); // ~60 FPS, 1000ms (1s) / 60 = 16
     }
 
