@@ -28,6 +28,7 @@ public:
     bool getMainMenu() {return main_menu;}
     void clearMainMenu() {main_menu = false;}
     std::vector<Tile> game_map;
+    Game();
 private:
     static const int GAME_MAP_SIZE_X = 300;
     static const int GAME_MAP_SIZE_Y = 1024;
