@@ -7,6 +7,7 @@
 #include <vector>
 
 enum class Block {
+    Background,
     Dirt,
     Stone,
     Coal
@@ -15,7 +16,7 @@ enum class Block {
 struct Tile {
     int x;
     int y;
-    bool isBlock = false;
+
     bool isVisible = false;
     Block block_type;
 
