@@ -4,12 +4,15 @@
 
 #ifndef DIGGING_GAME_SDL_ASSET_H
 #define DIGGING_GAME_SDL_ASSET_H
+#include <map>
 #include <memory>
 #include <string>
 #include <SDL3/SDL_assert.h>
 #include <SDL3/SDL_filesystem.h>
 #include <SDL3_ttf/SDL_ttf.h>
 #include <__system_error/errc.h>
+#include "game.h"
+
 
 class Assets {
 public:

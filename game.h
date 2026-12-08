@@ -5,6 +5,9 @@
 #ifndef DIGGING_GAME_SDL_GAME_H
 #define DIGGING_GAME_SDL_GAME_H
 #include <vector>
+#include <SDL3/SDL_rect.h>
+
+class Game;
 
 enum class Block {
     Background,
@@ -14,8 +17,18 @@ enum class Block {
 };
 
 struct Tile {
+    Tile(const int tile_size) {
+        w = tile_size;
+        h = tile_size;
+        tile_rectangle = {x,y,w,h};
+        SDL_RectToFRect(&tile_rectangle,&f_rectangle);
+    }
     int x;
     int y;
+    int w;
+    int h;
+    SDL_Rect tile_rectangle;
+    SDL_FRect f_rectangle;
 
     bool isVisible = false;
     Block block_type;
@@ -26,6 +39,7 @@ struct Tile {
 
 class Game {
 public:
+
     bool getMainMenu() {return main_menu;}
     void clearMainMenu() {main_menu = false;}
     std::vector<Tile> game_map;

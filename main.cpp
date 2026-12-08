@@ -79,6 +79,15 @@ int main(int argc, char* argv[]) {
         }
         else {
             ui.draw(renderer,Screen::UI);
+
+            for (int i  = 0; i < game.game_map.size(); i++) {
+
+            }
+
+
+
+
+
         }
 
 
