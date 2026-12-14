@@ -10,6 +10,7 @@
 class Game;
 
 enum class Block {
+    Air,
     Background,
     Dirt,
     Stone,
@@ -48,6 +49,7 @@ private:
     static const int GAME_MAP_SIZE_X = 300;
     static const int GAME_MAP_SIZE_Y = 1024;
     static const int GAME_MAP_TILE_SIZE = 32;
+    int GAME_MAP_SEED;
 
     bool main_menu = true;
 
