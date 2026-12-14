@@ -47,7 +47,7 @@ public:
 private:
     static const int GAME_MAP_SIZE_X = 300;
     static const int GAME_MAP_SIZE_Y = 1024;
-    static const int GAME_MAP_TILE_SIZE = 8;
+    static const int GAME_MAP_TILE_SIZE = 32;
 
     bool main_menu = true;
 

@@ -2,6 +2,7 @@
 #include <SDL3/SDL_main.h>
 #include <SDL3_ttf/SDL_ttf.h>
 
+#include "draw.h"
 #include "game.h"
 #include "input.h"
 #include "ui.h"
@@ -29,6 +30,7 @@ int main(int argc, char* argv[]) {
         SDL_Log (SDL_GetBasePath());
         Game game;
         Input input;
+    Game_Draw game_draw;
 
 
 
@@ -81,7 +83,7 @@ int main(int argc, char* argv[]) {
             ui.draw(renderer,Screen::UI);
 
             for (int i  = 0; i < game.game_map.size(); i++) {
-
+                game_draw.draw(renderer,Block::Dirt,game.game_map[i]);
             }
 
 
