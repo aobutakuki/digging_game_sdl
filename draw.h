@@ -27,7 +27,7 @@ struct Game_Draw {
             blockTextureMap.at(object).color.a);
 
 
-SDL_RenderRect(renderer,&tile.f_rectangle);
+SDL_RenderFillRect(renderer,&tile.f_rectangle);
 
     }
 };

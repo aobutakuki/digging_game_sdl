@@ -83,7 +83,7 @@ int main(int argc, char* argv[]) {
             ui.draw(renderer,Screen::UI);
 
             for (int i  = 0; i < game.game_map.size(); i++) {
-                game_draw.draw(renderer,Block::Dirt,game.game_map[i]);
+                game_draw.draw(renderer,game.game_map[i].block_type,game.game_map[i]);
             }
 
 
