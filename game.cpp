@@ -4,6 +4,7 @@
 
 #include "game.h"
 
+#include <iostream>
 #include <map>
 #include <numeric>
 #include <unordered_map>
@@ -20,7 +21,7 @@ Block getBlock(int y_depth, int x_pos, int GAME_MAP_SEED) {
     //WEIGHT
     std::map<Block,int> weights;
 
-    if (y_depth < 6) {
+    if (y_depth < 7) {
         return Block::Air;
     }
 
@@ -28,7 +29,7 @@ Block getBlock(int y_depth, int x_pos, int GAME_MAP_SEED) {
         return Block::Dirt;
     }
 
-    if (y_depth >= 8 && 10 <= y_depth) {
+    if (y_depth >= 8 ) {
      weights.try_emplace(Block::Dirt,50);
         weights.try_emplace(Block::Stone,50);
 
@@ -71,10 +72,13 @@ Game::Game() {
     int y_buffer = 0;
     for (int i = 0; i < GAME_MAP_SIZE_Y; i++) {
         for (int j = 0; j < GAME_MAP_SIZE_X; j++) {
-            Tile game_tile(GAME_MAP_TILE_SIZE);
+            Tile game_tile(GAME_MAP_TILE_SIZE,i,j);
             game_tile.y = y_buffer;
             game_tile.x = x_buffer;
-            game_tile.block_type = getBlock(game_tile.x,game_tile.y,GAME_MAP_SEED);
+
+
+
+            game_tile.block_type = getBlock(game_tile.map_y,game_tile.x,GAME_MAP_SEED);
 
             game_map.push_back(game_tile);
             x_buffer += GAME_MAP_TILE_SIZE;

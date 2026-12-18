@@ -29,5 +29,11 @@ struct Game_Draw {
 
 SDL_RenderFillRect(renderer,&tile.f_rectangle);
 
+
+        //DEBUG
+
+        //SDL_SetRenderDrawColor(renderer,255,255,255,255);
+        //SDL_RenderRect(renderer,&tile.f_rectangle);
+
     }
 };

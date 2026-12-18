@@ -18,11 +18,14 @@ enum class Block {
 };
 
 struct Tile {
-    Tile(const int tile_size) {
+    Tile(const int tile_size, int map_y, int map_x) {
         w = tile_size;
         h = tile_size;
         tile_rectangle = {x,y,w,h};
         SDL_RectToFRect(&tile_rectangle,&f_rectangle);
+
+        this->map_y = map_y;
+        this->map_x = map_x;
     }
     int x;
     int y;
@@ -31,6 +34,9 @@ struct Tile {
     SDL_Rect tile_rectangle;
     SDL_FRect f_rectangle;
 
+
+    int map_y;
+    int map_x;
     bool isVisible = false;
     Block block_type;
 
