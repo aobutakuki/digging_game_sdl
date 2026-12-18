@@ -22,6 +22,8 @@ add_executable(digging_game_sdl
         Asset.h
         draw.cpp
         draw.h
+        player.cpp
+        player.h
 
 )
 

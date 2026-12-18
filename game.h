@@ -37,7 +37,7 @@ struct Tile {
 
     int map_y;
     int map_x;
-    bool isVisible = false;
+    bool isVisible = true;
     Block block_type;
 
 };
