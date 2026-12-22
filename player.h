@@ -16,16 +16,42 @@ struct Slot {
 };
 
 struct Inventory {
+    Inventory(const int s) {
+        size = s;
+    }
+
+    bool checkSizeBeforeAdd() {
+        if (inventory_slots >= size)
+        return false;
+        else {
+            return true;
+        }
+    }
+
+
     int size;
-    std::vector<Slot> inventoryt_slot_at;
+    std::vector<Slot> inventory_slots;
 
 };
+
+enum class Player_Action {
+    Stand,
+    Walk_Right,
+    Walk_Left,
+    Jump,
+    Crouch,
+    Mine
+};
+
 
 class Player {
     int hp = 100;
     int pos_x;
     int pos_y;
-
+    int speed;
+    Inventory playerInventory;
+    std::map<Player_Action,Texture> playerSpriteByAction; //Player Sprite, we will pass an action and it shall return the texture
+    void callAction(Player_Action);
 
 };
 
