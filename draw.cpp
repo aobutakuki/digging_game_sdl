@@ -16,4 +16,6 @@ Game_Draw::Game_Draw() {
     Texture stone;
     stone.color = SDL_Color(84,84,84,255);
     blockTextureMap.emplace(Block::Stone,stone);
+
+
 }

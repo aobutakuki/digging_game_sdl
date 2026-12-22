@@ -18,7 +18,7 @@ struct Game_Draw {
     Game_Draw();
     std::map<Block,Texture> blockTextureMap;
     template<typename T>
-    void draw(SDL_Renderer *renderer, T object,Tile &tile) {
+    void draw(SDL_Renderer *renderer, T object,SDL_FRect &f_rect) {
 
         SDL_SetRenderDrawColor(renderer,
             blockTextureMap.at(object).color.r,
@@ -27,7 +27,7 @@ struct Game_Draw {
             blockTextureMap.at(object).color.a);
 
 
-SDL_RenderFillRect(renderer,&tile.f_rectangle);
+SDL_RenderFillRect(renderer,&f_rect);
 
 
         //DEBUG

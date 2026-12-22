@@ -21,7 +21,7 @@ struct Inventory {
     }
 
     bool checkSizeBeforeAdd() {
-        if (inventory_slots >= size)
+        if (inventory_slots.size() >= size)
         return false;
         else {
             return true;
@@ -45,13 +45,22 @@ enum class Player_Action {
 
 
 class Player {
+    Player();
     int hp = 100;
     int pos_x;
     int pos_y;
     int speed;
-    Inventory playerInventory;
+    Inventory playerInventory = Inventory(PLAYER_INVENTORY_SIZE);
+
+    static constexpr int PLAYER_INVENTORY_SIZE = 4;
     std::map<Player_Action,Texture> playerSpriteByAction; //Player Sprite, we will pass an action and it shall return the texture
+
+public:
     void callAction(Player_Action);
+
+
+    //Get Textures for Player (This will later be Sprite
+
 
 };
 
