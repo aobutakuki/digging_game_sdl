@@ -45,17 +45,24 @@ enum class Player_Action {
 
 
 class Player {
-    Player();
+
     int hp = 100;
-    int pos_x;
-    int pos_y;
-    int speed;
+    float pos_x;
+    float pos_y;
+    float p_width = 16;
+    float p_height = 16;
+
+
+    float speed;
     Inventory playerInventory = Inventory(PLAYER_INVENTORY_SIZE);
 
     static constexpr int PLAYER_INVENTORY_SIZE = 4;
     std::map<Player_Action,Texture> playerSpriteByAction; //Player Sprite, we will pass an action and it shall return the texture
 
 public:
+    SDL_FRect player_f_rect = {0,0,0,0};
+    Player();
+    Texture getPlayerTextureAt(Player_Action a){return playerSpriteByAction.at(a);}
     void callAction(Player_Action);
 
 

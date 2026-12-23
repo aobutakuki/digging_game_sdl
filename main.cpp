@@ -5,6 +5,7 @@
 #include "draw.h"
 #include "game.h"
 #include "input.h"
+#include "player.h"
 #include "ui.h"
 
 int main(int argc, char* argv[]) {
@@ -30,8 +31,8 @@ int main(int argc, char* argv[]) {
         SDL_Log (SDL_GetBasePath());
         Game game;
         Input input;
-    Game_Draw game_draw;
-
+        Game_Draw game_draw;
+        Player player;
 
 
 
@@ -82,10 +83,13 @@ int main(int argc, char* argv[]) {
         else {
             ui.draw(renderer,Screen::UI);
 
+
+
             for (int i  = 0; i < game.game_map.size(); i++) {
                 game_draw.draw(renderer,game.game_map[i].block_type,game.game_map[i].f_rectangle);
             }
 
+            game_draw.draw(renderer,player,player.player_f_rect);
 
 
 
