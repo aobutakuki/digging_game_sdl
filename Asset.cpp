@@ -21,3 +21,23 @@ TTF_Font* Assets::OpenFont() {
     }
 
 }
+
+Assets::Assets() {
+    Texture dirt;
+    dirt.color = SDL_Color(166,42,42,255);
+    textureByBlock.emplace(Block::Dirt,dirt);
+
+    Texture air;
+    air.color = SDL_Color(0,0,255,255);
+    textureByBlock.emplace(Block::Air,air);
+
+    Texture stone;
+    stone.color = SDL_Color(84,84,84,255);
+    textureByBlock.emplace(Block::Stone,stone);
+
+    Texture player_stand;
+    player_stand.color = {SDL_Color{25,247,25,255}};
+    textureByPlayerAction.emplace(Player_Action::Stand,player_stand);
+
+
+}

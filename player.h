@@ -6,6 +6,7 @@
 #define DIGGING_GAME_SDL_PLAYER_H
 #include <variant>
 
+#include "Asset.h"
 #include "draw.h"
 #include "game.h"
 
@@ -13,6 +14,7 @@ struct Slot {
     bool isEmpty = true;
     std::variant<Block,int> block,item;
     Texture slot_texture;
+
 };
 
 struct Inventory {
@@ -57,16 +59,18 @@ class Player {
     Inventory playerInventory = Inventory(PLAYER_INVENTORY_SIZE);
 
     static constexpr int PLAYER_INVENTORY_SIZE = 4;
-    std::map<Player_Action,Texture> playerSpriteByAction; //Player Sprite, we will pass an action and it shall return the texture
+
+
+
 
 public:
     SDL_FRect player_f_rect = {0,0,0,0};
     Player();
-    Texture getPlayerTextureAt(Player_Action a){return playerSpriteByAction.at(a);}
+
     void callAction(Player_Action);
 
 
-    //Get Textures for Player (This will later be Sprite
+    //Get Textures for Player is defined in asset, by passing a Player_Action
 
 
 };

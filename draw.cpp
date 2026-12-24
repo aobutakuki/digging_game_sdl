@@ -4,18 +4,30 @@
 
 #include "draw.h"
 
+#include "Asset.h"
+
+void draw(SDL_Renderer *renderer, Texture texture,SDL_FRect &f_rect) {
+
+        SDL_SetRenderDrawColor(renderer,
+            texture.color.r,
+            texture.color.g,
+            texture.color.b,
+            texture.color.a);
+
+
+        SDL_RenderFillRect(renderer,&f_rect);
+
+
+
+    //DEBUG
+
+    //SDL_SetRenderDrawColor(renderer,255,255,255,255);
+    //SDL_RenderRect(renderer,&tile.f_rectangle);
+
+}
+
+
 Game_Draw::Game_Draw() {
-    Texture dirt;
-    dirt.color = SDL_Color(166,42,42,255);
-    blockTextureMap.emplace(Block::Dirt,dirt);
-
-    Texture air;
-    air.color = SDL_Color(0,0,255,255);
-    blockTextureMap.emplace(Block::Air,air);
-
-    Texture stone;
-    stone.color = SDL_Color(84,84,84,255);
-    blockTextureMap.emplace(Block::Stone,stone);
 
 
 }
