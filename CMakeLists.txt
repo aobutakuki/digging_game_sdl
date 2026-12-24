@@ -24,6 +24,8 @@ add_executable(digging_game_sdl
         draw.h
         player.cpp
         player.h
+        texture.h
+        player_action.h
 
 )
 

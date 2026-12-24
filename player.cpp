@@ -4,7 +4,7 @@
 
 #include "player.h"
 
-#include "Asset.h"
+
 
 Player::Player() {
     pos_x = 10.0;

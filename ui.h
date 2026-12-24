@@ -10,7 +10,7 @@
 #include <SDL3/SDL_filesystem.h>
 #include <SDL3_ttf/SDL_ttf.h>
 #include <SDL3/SDL_error.h>
-#include "Asset.h"
+#include "asset.h"
 enum class Screen {
     Main_Menu,
     UI,

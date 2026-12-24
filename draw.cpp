@@ -4,9 +4,9 @@
 
 #include "draw.h"
 
-#include "Asset.h"
+#include "asset.h"
 
-void draw(SDL_Renderer *renderer, Texture texture,SDL_FRect &f_rect) {
+void Game_Draw::draw(SDL_Renderer *renderer, const Texture &texture,SDL_FRect &f_rect) {
 
         SDL_SetRenderDrawColor(renderer,
             texture.color.r,
@@ -27,7 +27,3 @@ void draw(SDL_Renderer *renderer, Texture texture,SDL_FRect &f_rect) {
 }
 
 
-Game_Draw::Game_Draw() {
-
-
-}

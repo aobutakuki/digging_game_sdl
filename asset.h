@@ -11,13 +11,14 @@
 #include <SDL3/SDL_filesystem.h>
 #include <SDL3_ttf/SDL_ttf.h>
 #include <__system_error/errc.h>
+
 #include "game.h"
-#include "player.h"
+#include "player_action.h"
+#include "texture.h"
 #pragma once
 
-struct Texture {
-    SDL_Color color;
-};
+
+
 
 class Assets {
 public:

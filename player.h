@@ -6,9 +6,13 @@
 #define DIGGING_GAME_SDL_PLAYER_H
 #include <variant>
 
-#include "Asset.h"
-#include "draw.h"
+#include "asset.h"
 #include "game.h"
+#include "player_action.h"
+
+#pragma once
+
+
 
 struct Slot {
     bool isEmpty = true;
@@ -36,14 +40,6 @@ struct Inventory {
 
 };
 
-enum class Player_Action {
-    Stand,
-    Walk_Right,
-    Walk_Left,
-    Jump,
-    Crouch,
-    Mine
-};
 
 
 class Player {
